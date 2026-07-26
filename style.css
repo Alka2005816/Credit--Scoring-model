@@ -1,0 +1,269 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Arial, sans-serif;
+}
+
+body {
+    background: #f4f7fb;
+    color: #1f2937;
+}
+
+header {
+    background: linear-gradient(90deg, #3155e7, #5437ed);
+    color: white;
+    padding: 18px 5%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+header h2 {
+    font-size: 22px;
+}
+
+header p {
+    font-size: 14px;
+}
+
+.container {
+    width: 95%;
+    max-width: 1200px;
+    margin: 30px auto;
+    display: grid;
+    grid-template-columns: 1fr 1.1fr;
+    gap: 25px;
+}
+
+.card {
+    background: white;
+    padding: 25px;
+    border-radius: 10px;
+    box-shadow: 0 3px 15px rgba(0, 0, 0, 0.08);
+}
+
+.card h2 {
+    margin-bottom: 5px;
+    color: #26324b;
+}
+
+.card > p {
+    color: #777;
+    font-size: 14px;
+    margin-bottom: 25px;
+}
+
+label {
+    display: block;
+    margin-top: 17px;
+    margin-bottom: 7px;
+    font-weight: bold;
+    font-size: 14px;
+}
+
+input,
+select {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid #dce1ea;
+    border-radius: 6px;
+    outline: none;
+    font-size: 15px;
+}
+
+input:focus,
+select:focus {
+    border-color: #4f46e5;
+}
+
+button {
+    width: 100%;
+    margin-top: 25px;
+    padding: 14px;
+    border: none;
+    border-radius: 6px;
+    background: linear-gradient(90deg, #3155e7, #7137ef);
+    color: white;
+    font-size: 16px;
+    cursor: pointer;
+}
+
+button:hover {
+    opacity: 0.9;
+}
+
+/* CREDIT METER */
+
+.meter {
+    text-align: center;
+    margin: 20px 0;
+}
+
+.gauge {
+    width: 280px;
+    height: 140px;
+    margin: auto;
+    position: relative;
+    overflow: hidden;
+    border-radius: 280px 280px 0 0;
+    background: conic-gradient(
+        from 270deg at 50% 100%,
+        #ef4444 0deg 45deg,
+        #f59e0b 45deg 90deg,
+        #facc15 90deg 130deg,
+        #22c55e 130deg 180deg,
+        transparent 180deg
+    );
+}
+
+.gauge::after {
+    content: "";
+    position: absolute;
+    width: 210px;
+    height: 105px;
+    background: white;
+    bottom: 0;
+    left: 35px;
+    border-radius: 210px 210px 0 0;
+}
+
+.needle {
+    width: 115px;
+    height: 5px;
+    background: #1f2937;
+    position: absolute;
+    bottom: 0;
+    left: 50%;
+    transform-origin: left center;
+    transform: rotate(0deg);
+    transition: transform 1.5s ease;
+    z-index: 5;
+    border-radius: 5px;
+}
+
+.needle::before {
+    content: "";
+    width: 15px;
+    height: 15px;
+    background: #1f2937;
+    border-radius: 50%;
+    position: absolute;
+    left: -7px;
+    top: -5px;
+}
+
+.meter p {
+    margin-top: 12px;
+    font-size: 13px;
+}
+
+.meter h1 {
+    font-size: 50px;
+    color: #16a34a;
+}
+
+.meter span {
+    color: #777;
+    font-size: 13px;
+}
+
+/* RISK BOX */
+
+.risk-box {
+    background: #ecfdf5;
+    border: 1px solid #bbf7d0;
+    padding: 18px;
+    border-radius: 7px;
+    margin: 20px 0;
+}
+
+.risk-box h3 {
+    color: #16a34a;
+}
+
+.risk-box p {
+    margin-top: 5px;
+    font-size: 14px;
+}
+
+/* SCORE RANGE */
+
+.ranges {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 8px;
+    margin-top: 12px;
+}
+
+.ranges div {
+    padding: 15px 5px;
+    text-align: center;
+    border-radius: 5px;
+    font-size: 12px;
+    font-weight: bold;
+}
+
+.high {
+    background: #fee2e2;
+    color: #dc2626;
+}
+
+.medium {
+    background: #ffedd5;
+    color: #ea580c;
+}
+
+.low {
+    background: #dcfce7;
+    color: #16a34a;
+}
+
+.very-low {
+    background: #d1fae5;
+    color: #059669;
+}
+
+.note {
+    margin-top: 20px;
+    background: #eff6ff;
+    padding: 12px;
+    color: #2563eb;
+    font-size: 13px;
+    border-radius: 5px;
+}
+
+footer {
+    background: #172033;
+    color: white;
+    padding: 20px 5%;
+    font-size: 13px;
+}
+
+/* MOBILE */
+
+@media (max-width: 768px) {
+    .container {
+        grid-template-columns: 1fr;
+    }
+
+    header {
+        flex-direction: column;
+        gap: 8px;
+    }
+
+    .ranges {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .gauge {
+        width: 240px;
+        height: 120px;
+    }
+
+    .gauge::after {
+        width: 180px;
+        height: 90px;
+        left: 30px;
+    }
+}
